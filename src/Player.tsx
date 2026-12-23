@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { routines, RoutineName } from './routines'
 import Pose from './Pose'
 
@@ -11,6 +11,25 @@ export default function Player({ routine, minutes, onQuit, onFinish }: Props) {
   const [paused, setPaused] = useState(true)
   const [status, setStatus] = useState<'idle' | 'saving' | 'error'>('idle')
   const done = index >= minutes
+  const audio = useRef<AudioContext | null>(null)
+
+  // Two soft notes, one after the other.
+  function chime() {
+    const ctx = audio.current
+    if (!ctx) return
+    ;[659, 880].forEach((freq, i) => {
+      const start = ctx.currentTime + i * 0.25
+      const osc = ctx.createOscillator()
+      const gain = ctx.createGain()
+      osc.frequency.value = freq
+      gain.gain.setValueAtTime(0.0001, start)
+      gain.gain.exponentialRampToValueAtTime(0.25, start + 0.03)
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 1.2)
+      osc.connect(gain).connect(ctx.destination)
+      osc.start(start)
+      osc.stop(start + 1.2)
+    })
+  }
 
   useEffect(() => {
     if (paused || done) return
@@ -18,7 +37,7 @@ export default function Player({ routine, minutes, onQuit, onFinish }: Props) {
     const t = setInterval(() => {
       const s = Math.max(0, Math.ceil((end - Date.now()) / 1000))
       setLeft(s)
-      if (s === 0) { setIndex(i => i + 1); setLeft(60) }
+      if (s === 0) { clearInterval(t); chime(); setIndex(i => i + 1); setLeft(60) }
     }, 250)
     return () => clearInterval(t)
   }, [paused, index, done])
@@ -42,7 +61,12 @@ export default function Player({ routine, minutes, onQuit, onFinish }: Props) {
       <Pose name={move.name} />
       <p>{move.cue}</p>
       <div className="timer">{left === 60 ? '1:00' : `0:${String(left).padStart(2, '0')}`}</div>
-      <button className="primary" onClick={() => setPaused(!paused)}>{paused ? 'Start' : 'Pause'}</button>
+      <button className="primary" onClick={() => {
+        // Phones only allow sound after a tap, so set it up here.
+        audio.current ??= new AudioContext()
+        void audio.current.resume()
+        setPaused(!paused)
+      }}>{paused ? 'Start' : 'Pause'}</button>
       <button onClick={() => { setIndex(index + 1); setLeft(60) }}>Skip</button>
       <button onClick={onQuit}>Quit</button>
       <p className="note">Ease in and keep breathing. No bouncing. Stop if anything hurts.</p>
