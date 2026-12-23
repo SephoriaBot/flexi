@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { SignedIn, SignedOut, SignInButton, UserButton, useAuth } from '@clerk/clerk-react'
+import { Show, SignInButton, UserButton, useAuth } from '@clerk/react'
 import Player from './Player'
 import { RoutineName } from './routines'
 
@@ -58,14 +58,14 @@ function Home() {
 export default function App() {
   return (
     <>
-      <SignedOut>
+      <Show when="signed-out">
         <main>
           <h1>Flexi</h1>
           <p>Gentle stretching, a little at a time.</p>
           <SignInButton mode="modal"><button className="primary">Sign in</button></SignInButton>
         </main>
-      </SignedOut>
-      <SignedIn><Home /></SignedIn>
+      </Show>
+      <Show when="signed-in"><Home /></Show>
     </>
   )
 }
