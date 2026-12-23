@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Show, SignInButton, UserButton, useAuth } from '@clerk/react'
 import Player from './Player'
+import Calendar from './Calendar'
 import { RoutineName } from './routines'
 
 const tiers = [
@@ -12,6 +13,7 @@ const tiers = [
 function Home() {
   const { getToken } = useAuth()
   const [total, setTotal] = useState<number | null>(null)
+  const [dates, setDates] = useState<string[]>([])
   const [error, setError] = useState(false)
   const [minutes, setMinutes] = useState(10)
   const [active, setActive] = useState<RoutineName | null>(null)
@@ -22,7 +24,9 @@ function Home() {
       headers: { Authorization: `Bearer ${await getToken()}`, 'Content-Type': 'application/json' },
     })
     if (!res.ok) throw new Error(String(res.status))
-    setTotal((await res.json()).total)
+    const data = await res.json()
+    setTotal(data.total)
+    setDates(data.dates)
   }
   useEffect(() => { api().catch(() => setError(true)) }, [])
 
@@ -51,6 +55,7 @@ function Home() {
       </div>
       <button className="primary" onClick={() => setActive('flexibility')}>Start full-body flexibility</button>
       <button className="primary alt" onClick={() => setActive('splits')}>Start splits training</button>
+      <Calendar dates={dates} />
     </main>
   )
 }
