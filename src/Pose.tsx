@@ -19,11 +19,14 @@ const pictures: Record<string, string> = {
   'Supported middle split': 'middlesplitsupported',
 }
 
+// Download every picture up front so each one is ready when its move starts.
+Object.values(pictures).forEach(f => { new Image().src = `/${encodeURIComponent(f)}.PNG` })
+
 export default function Pose({ name }: { name: string }) {
   const file = pictures[name]
   if (!file) return null
   return (
-    <img src={`/${encodeURIComponent(file)}.PNG`} alt={`${name} pose`}
+    <img key={file} src={`/${encodeURIComponent(file)}.PNG`} alt={`${name} pose`}
       style={{ display: 'block', margin: '0 auto', maxWidth: '100%', maxHeight: 260, borderRadius: '1rem' }} />
   )
 }
