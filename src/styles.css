@@ -16,3 +16,8 @@ small { display:block; font-weight:400; }
 .flower { font-size:5rem; }
 .timer { width:12rem; height:12rem; margin:1.5rem auto; display:grid; place-items:center; border-radius:50% 50% 45% 55%; background:var(--lavender); font:500 3.5rem Fraunces, Georgia, serif; }
 .note { font-size:.85rem; }
+.calendar { background:var(--cream); border-radius:1.25rem; padding:.5rem 1rem 1rem; margin-top:1.5rem; }
+.days { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; }
+.days span { aspect-ratio:1; display:grid; place-items:center; border-radius:50%; font-size:.85rem; }
+.days .did { background:var(--rose); color:var(--cream); }
+.days .today { box-shadow:inset 0 0 0 2px var(--plum); }
