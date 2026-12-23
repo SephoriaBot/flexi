@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { routines, RoutineName } from './routines'
+import Pose from './Pose'
 
 type Props = { routine: RoutineName; minutes: number; onQuit: () => void; onFinish: () => Promise<void> }
 
@@ -38,6 +39,7 @@ export default function Player({ routine, minutes, onQuit, onFinish }: Props) {
     <main>
       <p>Move {index + 1} of {minutes}</p>
       <h1>{move.name}</h1>
+      <Pose name={move.name} />
       <p>{move.cue}</p>
       <div className="timer">{left === 60 ? '1:00' : `0:${String(left).padStart(2, '0')}`}</div>
       <button className="primary" onClick={() => setPaused(!paused)}>{paused ? 'Start' : 'Pause'}</button>
