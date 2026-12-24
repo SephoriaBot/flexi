@@ -3,6 +3,7 @@ import { Show, SignInButton, UserButton, useAuth } from '@clerk/react'
 import Player from './Player'
 import Calendar from './Calendar'
 import { RoutineName } from './routines'
+import Illustration from './Illustration'
 
 const tiers = [
   { name: 'Beginner', minutes: 10, unlock: 0, check: '' },
@@ -46,7 +47,9 @@ function Home() {
   return (
     <main>
       <header><h1>Flexi</h1><UserButton /></header>
-      <div className="flower" aria-hidden>{total >= 24 ? '🌸' : total >= 12 ? '🌷' : '🌱'}</div>
+      <div className="illustration-row">
+  <Illustration name="lotusfilled" className="large" />
+</div>
       <p>{total} {total === 1 ? 'set' : 'sets'} done.{next && !ready && ` ${next.unlock - total} more to check in for ${next.name}.`}</p>
       {ready && (
         <section className="calendar">
@@ -66,8 +69,23 @@ function Home() {
           </button>
         ))}
       </div>
-      <button className="primary" onClick={() => setActive('flexibility')}>Start full-body flexibility</button>
-      <button className="primary alt" onClick={() => setActive('splits')}>Start splits training</button>
+      <div className="routine-buttons">
+  <button
+    className="primary"
+    onClick={() => setActive('flexibility')}
+  >
+    <Illustration name="dumbells" className="small" />
+    Start full-body flexibility
+  </button>
+
+  <button
+    className="primary alt"
+    onClick={() => setActive('splits')}
+  >
+    <Illustration name="belt" className="small" />
+    Start splits training
+  </button>
+</div>
       <Calendar dates={dates} />
     </main>
   )

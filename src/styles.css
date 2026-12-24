@@ -1,23 +1,228 @@
-:root { --blush:#fbe4ec; --rose:#a8456b; --lavender:#dcd3f4; --cream:#fffaf4; --plum:#46304f; }
-* { box-sizing: border-box; }
-body { margin:0; background:var(--blush); color:var(--plum); font:1rem/1.5 Nunito, system-ui, sans-serif; }
-main { max-width:26rem; margin:0 auto; padding:2rem 1.25rem; text-align:center; }
-header { display:flex; justify-content:space-between; align-items:center; }
-h1 { font:500 2.2rem/1.15 Fraunces, Georgia, serif; font-variation-settings:'SOFT' 100; }
-button { font:700 1rem Nunito, system-ui, sans-serif; color:var(--plum); background:var(--cream); border:0; border-radius:999px; padding:.8rem 1.2rem; margin:.3rem; cursor:pointer; }
-button:focus-visible { outline:3px solid var(--plum); }
-button:disabled { opacity:.5; cursor:default; }
-.primary { display:block; width:100%; margin:.6rem 0; background:var(--rose); color:var(--cream); }
-.alt { background:var(--plum); }
-.tiers { display:flex; margin:1.5rem 0; }
-.tiers button { flex:1; border-radius:1rem; padding:.8rem .2rem; font-size:.9rem; }
-.tiers button[aria-pressed=true] { background:var(--lavender); box-shadow:inset 0 0 0 2px var(--plum); }
-small { display:block; font-weight:400; }
-.flower { font-size:5rem; }
-.timer { width:12rem; height:12rem; margin:1.5rem auto; display:grid; place-items:center; border-radius:50% 50% 45% 55%; background:var(--lavender); font:500 3.5rem Fraunces, Georgia, serif; }
-.note { font-size:.85rem; }
-.calendar { background:var(--cream); border-radius:1.25rem; padding:.5rem 1rem 1rem; margin-top:1.5rem; }
-.days { display:grid; grid-template-columns:repeat(7,1fr); gap:.25rem; }
-.days span { aspect-ratio:1; display:grid; place-items:center; border-radius:50%; font-size:.85rem; }
-.days .did { background:var(--rose); color:var(--cream); }
-.days .today { box-shadow:inset 0 0 0 2px var(--plum); }
+
+:root {
+  --white: #ffffff;
+  --background: #ffffff;
+  --pink: #d9789b;
+  --pink-dark: #bd5c83;
+  --pink-light: #fcecf2;
+  --pink-pale: #fff6f9;
+  --pink-border: #f2d5e0;
+  --plum: #513746;
+  --muted: #947d89;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--plum);
+  font: 1rem/1.5 Nunito, system-ui, sans-serif;
+}
+
+main {
+  max-width: 26rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font: 500 2.2rem/1.15 Fraunces, Georgia, serif;
+  font-variation-settings: 'SOFT' 100;
+  color: var(--plum);
+}
+
+p {
+  color: var(--muted);
+}
+
+button {
+  font: 700 1rem Nunito, system-ui, sans-serif;
+  color: var(--pink-dark);
+  background: var(--pink-pale);
+  border: 1px solid var(--pink-border);
+  border-radius: 999px;
+  padding: .8rem 1.2rem;
+  margin: .3rem;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+.primary {
+  display: block;
+  width: 100%;
+  margin: .6rem 0;
+  background: var(--pink);
+  color: white;
+  border: 1px solid var(--pink);
+}
+
+.primary:hover {
+  background: var(--pink-dark);
+}
+
+.alt {
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  border: 1px solid var(--pink-border);
+}
+
+.tiers {
+  display: flex;
+  margin: 1.5rem 0;
+  gap: .35rem;
+}
+
+.tiers button {
+  flex: 1;
+  border-radius: 1rem;
+  padding: .8rem .2rem;
+  font-size: .9rem;
+  background: white;
+  border: 1px solid var(--pink-border);
+}
+
+.tiers button[aria-pressed="true"] {
+  background: var(--pink-light);
+  border: 2px solid var(--pink);
+  color: var(--pink-dark);
+}
+
+small {
+  display: block;
+  font-weight: 400;
+}
+
+.flower {
+  font-size: 5rem;
+}
+
+.timer {
+  width: 12rem;
+  height: 12rem;
+  margin: 1.5rem auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink-light);
+  border: 5px solid var(--pink-border);
+  color: var(--pink-dark);
+  font: 500 3.5rem Fraunces, Georgia, serif;
+}
+
+.note {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.calendar {
+  background: var(--pink-pale);
+  border: 1px solid var(--pink-border);
+  border-radius: 1.25rem;
+  padding: .5rem 1rem 1rem;
+  margin-top: 1.5rem;
+}
+
+.calendar strong {
+  color: var(--pink-dark);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: .25rem;
+}
+
+.days span {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: .85rem;
+}
+
+.days .did {
+  background: var(--pink);
+  color: white;
+}
+
+.days .today {
+  box-shadow: inset 0 0 0 2px var(--pink-dark);
+}
+
+.days small {
+  color: var(--muted);
+}
+
+
+/* Decorative illustrations */
+.illustration {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+.illustration.small {
+  width: 44px;
+  height: 44px;
+}
+
+.illustration.medium {
+  width: 68px;
+  height: 68px;
+}
+
+.illustration.large {
+  width: 110px;
+  height: 110px;
+}
+
+.illustration-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.illustration-corner {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  width: 64px;
+  height: 64px;
+  opacity: .85;
+}
+
+.routine-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
