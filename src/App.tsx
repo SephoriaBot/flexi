@@ -5,15 +5,16 @@ import Calendar from './Calendar'
 import { RoutineName } from './routines'
 
 const tiers = [
-  { name: 'Beginner', minutes: 10, unlock: 0 },
-  { name: 'Intermediate', minutes: 20, unlock: 12 },
-  { name: 'Advanced', minutes: 30, unlock: 24 },
+  { name: 'Beginner', minutes: 10, unlock: 0, check: '' },
+  { name: 'Intermediate', minutes: 20, unlock: 12, check: 'Can you hold a low lunge and a half split for 60 seconds each side, relaxed and pain-free?' },
+  { name: 'Advanced', minutes: 30, unlock: 24, check: 'Can you hold lizard and pigeon for 60 seconds each side, relaxed and pain-free?' },
 ]
 
 function Home() {
   const { getToken } = useAuth()
   const [total, setTotal] = useState<number | null>(null)
   const [dates, setDates] = useState<string[]>([])
+  const [unlocked, setUnlocked] = useState(10)
   const [error, setError] = useState(false)
   const [minutes, setMinutes] = useState(10)
   const [active, setActive] = useState<RoutineName | null>(null)
@@ -27,10 +28,11 @@ function Home() {
     const data = await res.json()
     setTotal(data.total)
     setDates(data.dates)
+    setUnlocked(data.unlocked)
   }
   useEffect(() => { api().catch(() => setError(true)) }, [])
 
-  if (active) return <Player routine={active} minutes={minutes} onQuit={() => setActive(null)}
+  if (active) return <Player routine={active} minutes={minutes} total={total ?? 0} onQuit={() => setActive(null)}
     onFinish={async () => {
       await api({ method: 'POST', body: JSON.stringify({ routine: active, minutes }) })
       setActive(null)
@@ -38,18 +40,29 @@ function Home() {
 
   if (error) return <main><p>Your progress didn’t load. Refresh to try again.</p></main>
   if (total === null) return <main><p>Loading your progress…</p></main>
-  const next = tiers.find(t => total < t.unlock)
+  const next = tiers.find(t => t.minutes > unlocked)
+  const ready = next && total >= next.unlock
 
   return (
     <main>
       <header><h1>Flexi</h1><UserButton /></header>
       <div className="flower" aria-hidden>{total >= 24 ? '🌸' : total >= 12 ? '🌷' : '🌱'}</div>
-      <p>{total} {total === 1 ? 'set' : 'sets'} done.{next && ` ${next.unlock - total} more to unlock ${next.name}.`}</p>
+      <p>{total} {total === 1 ? 'set' : 'sets'} done.{next && !ready && ` ${next.unlock - total} more to check in for ${next.name}.`}</p>
+      {ready && (
+        <section className="calendar">
+          <p><strong>Ready for {next.name}?</strong></p>
+          <p>{next.check}</p>
+          <button className="primary" onClick={() => {
+            api({ method: 'POST', body: JSON.stringify({ unlock: next.minutes }) }).catch(() => setError(true))
+          }}>Yes, unlock it</button>
+          <p>Not yet? Keep training at your level. This will wait for you.</p>
+        </section>
+      )}
       <div className="tiers">
         {tiers.map(t => (
-          <button key={t.name} disabled={total < t.unlock} aria-pressed={minutes === t.minutes}
+          <button key={t.name} disabled={t.minutes > unlocked} aria-pressed={minutes === t.minutes}
             onClick={() => setMinutes(t.minutes)}>
-            {t.name}<small>{total < t.unlock ? '🔒 ' : ''}{t.minutes} min</small>
+            {t.name}<small>{t.minutes > unlocked ? '🔒 ' : ''}{t.minutes} min</small>
           </button>
         ))}
       </div>

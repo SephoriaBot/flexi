@@ -28,21 +28,34 @@ async function dates(id: string) {
   return r.rows.map(row => `${String(row.created_at).replace(' ', 'T')}Z`)
 }
 
+// The longest session this person has passed the readiness check for.
+async function unlocked(id: string) {
+  const r = await db().execute({ sql: 'SELECT MAX(minutes) AS m FROM unlocks WHERE user_id = ?', args: [id] })
+  return Number(r.rows[0].m ?? 10)
+}
+
 export async function GET(req: Request) {
   const id = await userId(req)
   if (!id) return new Response('Unauthorized', { status: 401 })
-  return Response.json({ total: await total(id), dates: await dates(id) })
+  return Response.json({ total: await total(id), dates: await dates(id), unlocked: await unlocked(id) })
 }
 
 export async function POST(req: Request) {
   const id = await userId(req)
   if (!id) return new Response('Unauthorized', { status: 401 })
-  const { routine, minutes } = await req.json().catch(() => ({}))
+  const { routine, minutes, unlock } = await req.json().catch(() => ({}))
+  const done = await total(id)
+  const open = await unlocked(id)
+
+  if (unlock !== undefined) {
+    const next = (open === 10 && done >= 12 && unlock === 20) || (open === 20 && done >= 24 && unlock === 30)
+    if (!next) return new Response('Tier locked', { status: 403 })
+    await db().execute({ sql: 'INSERT INTO unlocks (user_id, minutes) VALUES (?, ?)', args: [id, unlock] })
+    return Response.json({ total: done, dates: await dates(id), unlocked: unlock })
+  }
   if (!['flexibility', 'splits'].includes(routine) || ![10, 20, 30].includes(minutes))
     return new Response('Bad request', { status: 400 })
-  const done = await total(id)
-  const allowed = done >= 24 ? 30 : done >= 12 ? 20 : 10
-  if (minutes > allowed) return new Response('Tier locked', { status: 403 })
+  if (minutes > open) return new Response('Tier locked', { status: 403 })
   await db().execute({ sql: 'INSERT INTO sessions (user_id, routine, minutes) VALUES (?, ?, ?)', args: [id, routine, minutes] })
-  return Response.json({ total: done + 1, dates: await dates(id) })
+  return Response.json({ total: done + 1, dates: await dates(id), unlocked: open })
 }

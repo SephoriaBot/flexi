@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { routines, RoutineName } from './routines'
+import { getMoves, RoutineName } from './routines'
 import Pose from './Pose'
 
-type Props = { routine: RoutineName; minutes: number; onQuit: () => void; onFinish: () => Promise<void> }
+type Props = { routine: RoutineName; minutes: number; total: number; onQuit: () => void; onFinish: () => Promise<void> }
 
-export default function Player({ routine, minutes, onQuit, onFinish }: Props) {
-  const moves = routines[routine]
+export default function Player({ routine, minutes, total, onQuit, onFinish }: Props) {
+  const moves = getMoves(routine, minutes, total)
   const [index, setIndex] = useState(0)
   const [left, setLeft] = useState(60)
   const [paused, setPaused] = useState(true)
@@ -53,7 +53,7 @@ export default function Player({ routine, minutes, onQuit, onFinish }: Props) {
     </main>
   )
 
-  const move = moves[index % moves.length]
+  const move = moves[index]
   return (
     <main>
       <p>Move {index + 1} of {minutes}</p>

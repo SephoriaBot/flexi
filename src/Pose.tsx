@@ -1,6 +1,16 @@
 // File names in /public. They must match exactly, including capital .PNG
 const pictures: Record<string, string> = {
   'March in place': 'march',
+  'Glute bridge': 'glutebridge',
+  'Cobra': 'cobra',
+  'Puppy pose': 'puppy',
+  'Thread the needle': 'threadneedle',
+  'Side bend': 'sidebend',
+  'Standing forward fold': 'standingfold',
+  'Pigeon': 'pigeon',
+  'Couch stretch': 'couch',
+  'Reclined hamstring stretch': 'hamstring',
+  'Figure four': 'figurefour',
   'Arm and hip circles': 'circles',
   'Cat cow': 'catcow',
   'Child’s pose': 'childspose',
@@ -26,7 +36,7 @@ export default function Pose({ name }: { name: string }) {
   const file = pictures[name]
   if (!file) return null
   return (
-    <img key={file} src={`/${encodeURIComponent(file)}.PNG`} alt={`${name} pose`}
+    <img key={file} onError={e => { e.currentTarget.style.display = 'none' }} src={`/${encodeURIComponent(file)}.PNG`} alt={`${name} pose`}
       style={{ display: 'block', margin: '0 auto', maxWidth: '100%', maxHeight: 260, borderRadius: '1rem' }} />
   )
 }
