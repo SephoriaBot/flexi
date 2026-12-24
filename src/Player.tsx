@@ -64,57 +64,47 @@ export default function Player({ routine, minutes, total, onQuit, onFinish }: Pr
   if (done) {
     return (
       <main className="workout-complete">
-        <div className="completion-icon">🌸</div>
+        <div className="completion-flower">
+          <Illustration
+            name="lotusheart"
+            className="illustration-large"
+            alt="Lotus flower"
+          />
+        </div>
+
+        <span className="section-label">A MOMENT FOR YOU</span>
         <h1>You did it!</h1>
-        <p>You completed your {minutes}-minute session.</p>
+
+        <p className="completion-message">
+          Another little step toward feeling stronger and more flexible.
+        </p>
+
+        <div className="completion-summary">
+          <span className="completion-number">{minutes}</span>
+          <span className="completion-unit">MINUTES COMPLETED</span>
+        </div>
 
         {status === 'error' && (
           <p>That didn’t save. Check your connection and try again.</p>
         )}
 
-        if (done) {
-  return (
-    <main className="workout-complete">
-      <div className="completion-flower">
-        <Illustration
-          name="lotusheart"
-          className="illustration-large"
-          alt="Lotus flower"
-        />
-      </div>
-
-      <span className="section-label">A MOMENT FOR YOU</span>
-      <h1>You did it!</h1>
-      <p className="completion-message">
-        Another little step toward feeling stronger and more flexible.
-      </p>
-
-      <div className="completion-summary">
-        <span className="completion-number">{minutes}</span>
-        <span className="completion-unit">MINUTES COMPLETED</span>
-      </div>
-
-      {status === 'error' && (
-        <p>That didn’t save. Check your connection and try again.</p>
-      )}
-
-      <button
-        className="primary completion-save"
-        disabled={status === 'saving'}
-        onClick={async () => {
-          setStatus('saving')
-          try {
-            await onFinish()
-          } catch {
-            setStatus('error')
-          }
-        }}
-      >
-        {status === 'saving' ? 'Saving...' : 'Save my progress'}
-      </button>
-    </main>
-  )
-}
+        <button
+          className="primary completion-save"
+          disabled={status === 'saving'}
+          onClick={async () => {
+            setStatus('saving')
+            try {
+              await onFinish()
+            } catch {
+              setStatus('error')
+            }
+          }}
+        >
+          {status === 'saving' ? 'Saving...' : 'Save my progress'}
+        </button>
+      </main>
+    )
+  }
 
   const move = moves[index]
   const progress = left / 60
