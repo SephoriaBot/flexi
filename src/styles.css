@@ -514,3 +514,105 @@ button:focus-visible {
 .completion-save {
   justify-content: center;
 }
+
+
+/* Calendar refresh */
+
+.calendar {
+  background: #fff;
+  border: 1px solid var(--pink-border);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+  margin-top: 1rem;
+}
+
+.calendar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.calendar-top h2 {
+  margin: .35rem 0 0;
+}
+
+.streak-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  margin-bottom: 1.25rem;
+  border-radius: 14px;
+  background: var(--pink-pale);
+}
+
+.streak-flame {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--pink-light);
+  color: var(--pink-dark);
+  font-size: 1.3rem;
+}
+
+.streak-display strong {
+  display: block;
+  color: var(--pink-dark);
+  font-size: .95rem;
+}
+
+.streak-display small {
+  color: var(--muted);
+  font-size: .75rem;
+  margin-top: 2px;
+}
+
+.calendar .days {
+  gap: .4rem;
+}
+
+.calendar .days small {
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  padding-bottom: .35rem;
+}
+
+.calendar .days span {
+  position: relative;
+  min-width: 0;
+  color: var(--plum);
+  font-size: .85rem;
+}
+
+.calendar .days span.did {
+  background: var(--pink);
+  color: white;
+  font-weight: 800;
+}
+
+.calendar .days span.today {
+  box-shadow: inset 0 0 0 2px var(--pink-dark);
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 1rem;
+}
+
+.calendar-legend small {
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pink);
+}
