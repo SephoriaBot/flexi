@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { getMoves, RoutineName } from './routines'
 import Pose from './Pose'
+import Illustration from './Illustration'
 
 type Props = {
   routine: RoutineName
@@ -71,23 +72,49 @@ export default function Player({ routine, minutes, total, onQuit, onFinish }: Pr
           <p>That didn’t save. Check your connection and try again.</p>
         )}
 
-        <button
-          className="primary"
-          disabled={status === 'saving'}
-          onClick={async () => {
-            setStatus('saving')
-            try {
-              await onFinish()
-            } catch {
-              setStatus('error')
-            }
-          }}
-        >
-          {status === 'saving' ? 'Saving...' : 'Save this set'}
-        </button>
-      </main>
-    )
-  }
+        if (done) {
+  return (
+    <main className="workout-complete">
+      <div className="completion-flower">
+        <Illustration
+          name="lotusheart"
+          className="illustration-large"
+          alt="Lotus flower"
+        />
+      </div>
+
+      <span className="section-label">A MOMENT FOR YOU</span>
+      <h1>You did it!</h1>
+      <p className="completion-message">
+        Another little step toward feeling stronger and more flexible.
+      </p>
+
+      <div className="completion-summary">
+        <span className="completion-number">{minutes}</span>
+        <span className="completion-unit">MINUTES COMPLETED</span>
+      </div>
+
+      {status === 'error' && (
+        <p>That didn’t save. Check your connection and try again.</p>
+      )}
+
+      <button
+        className="primary completion-save"
+        disabled={status === 'saving'}
+        onClick={async () => {
+          setStatus('saving')
+          try {
+            await onFinish()
+          } catch {
+            setStatus('error')
+          }
+        }}
+      >
+        {status === 'saving' ? 'Saving...' : 'Save my progress'}
+      </button>
+    </main>
+  )
+}
 
   const move = moves[index]
   const progress = left / 60
