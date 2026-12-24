@@ -284,3 +284,45 @@ button:focus-visible {
   color: var(--pink-dark);
   font: 500 3.5rem Fraunces, Georgia, serif;
 }
+
+
+.illustration {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+.illustration-small {
+  width: 38px;
+  height: 38px;
+}
+
+.illustration-medium {
+  width: 52px;
+  height: 52px;
+}
+
+.illustration-large {
+  width: 68px;
+  height: 68px;
+}
+
+.progress-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.routine-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

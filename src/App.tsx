@@ -4,6 +4,7 @@ import { Show, SignInButton, UserButton, useAuth } from '@clerk/react'
 import Player from './Player'
 import Calendar from './Calendar'
 import { RoutineName } from './routines'
+import Illustration from './Illustration'
 
 const tiers = [
   { name: 'Beginner', minutes: 10, unlock: 0, check: '' },
@@ -71,15 +72,15 @@ function Home() {
 
       {/* PROGRESS */}
       <section className="progress-card">
-        <div className="section-label">YOUR JOURNEY</div>
-        <div className="progress-number">{total}</div>
-        <div className="progress-description">
-          {total === 1 ? 'set completed' : 'sets completed'}
-        </div>
-        <div className="progress-divider" />
-        <p className="progress-message">
-          Every little stretch brings you closer.
-        </p>
+        <div className="progress-main">
+  <div>
+    <div className="progress-number">{total}</div>
+    <div className="progress-description">
+      {total === 1 ? 'set completed' : 'sets completed'}
+    </div>
+  </div>
+  <Illustration name="lotusheart" className="illustration-large" />
+</div>
       </section>
 
       {/* LEVEL UNLOCK */}
@@ -105,12 +106,10 @@ function Home() {
 
       {/* ROUTINES */}
       <section className="routine-section">
-        <div className="section-heading">
-          <div>
-            <div className="section-label">LET'S GET MOVING</div>
-            <h2>Choose your routine</h2>
-          </div>
-        </div>
+        <div className="routine-heading">
+  <h2>Choose your routine</h2>
+  <Illustration name="sprig" className="illustration-small" />
+</div>
 
         <div className="tiers">
           {tiers.map(t => (
@@ -128,26 +127,31 @@ function Home() {
 
         <div className="routine-buttons">
           <button
-            className="primary"
-            onClick={() => setActive('flexibility')}
-          >
-            Full-body flexibility
-            <span>→</span>
-          </button>
-          <button
-            className="primary alt"
-            onClick={() => setActive('splits')}
-          >
-            Splits training
-            <span>→</span>
-          </button>
+  className="primary"
+  onClick={() => setActive('flexibility')}
+>
+  <Illustration name="dumbells" className="illustration-small" />
+  Full-body flexibility
+  <span>→</span>
+</button>
+
+<button
+  className="primary alt"
+  onClick={() => setActive('splits')}
+>
+  <Illustration name="belt" className="illustration-small" />
+  Splits training
+  <span>→</span>
+</button>
         </div>
       </section>
 
       {/* CALENDAR */}
       <section className="calendar-section">
-        <div className="section-label">SHOWING UP FOR YOURSELF</div>
-        <h2>Your consistency</h2>
+        <div className="calendar-heading">
+  <h2>Your consistency</h2>
+  <Illustration name="lotusfilled" className="illustration-medium" />
+</div>
         <Calendar dates={dates} />
       </section>
     </main>
