@@ -36,10 +36,10 @@ export default function Calendar({ dates }: { dates: string[] }) {
         </div>
 
         <Illustration
-          name="lotusfilled"
-          className="illustration-medium"
-          alt=""
-        />
+  name="moon"
+  className="illustration-medium"
+  alt=""
+/>
       </div>
 
       <div className="streak-display">
