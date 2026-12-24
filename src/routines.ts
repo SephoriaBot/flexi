@@ -20,7 +20,7 @@ const cues: Record<string, string> = {
   'Low lunge': '30 seconds each side. Keep your front knee comfortable.',
   'Half split': '30 seconds each side. Shift your hips back and straighten your front leg gently.',
   'Lizard': '30 seconds each side. Keep your hands on the floor or use blocks.',
-  'Pigeon': '30 seconds each side. Place a pillow under your hip for support.',
+  'Pigeon': '30 seconds each side. Place a pillow under your hip.',
   'Couch stretch': '30 seconds each side. Rest your back foot on a couch or cushion.',
   'Reclined hamstring stretch': '30 seconds each side. Loop a towel around your foot.',
   'Figure four': '30 seconds each side. Cross your ankle over your knee while lying down.',
@@ -32,6 +32,17 @@ const cues: Record<string, string> = {
   'Supported middle split': 'Support yourself with your hands or blocks. Stay within a comfortable range.',
   'Lying twist': '30 seconds each side. Let your shoulders stay relaxed.',
   'Rest and breathe': 'Lie on your back and allow your whole body to soften.',
+  'Knee hugs': 'Bring your knees toward your chest and gently rock side to side.',
+  'Ankle circles': 'Make slow circles with each ankle.',
+  'Wrist circles': 'Gently circle your wrists in both directions.',
+  'Seated side stretch': 'Reach one arm overhead and lean gently to the opposite side.',
+  'Supine hamstring stretch': 'Lie on your back and gently extend one leg upward.',
+  'Happy baby': 'Hold behind your thighs or feet and relax your hips.',
+  'Sphinx pose': 'Rest on your forearms and gently lift your chest.',
+  'Standing quad stretch': 'Hold a wall and bring one heel toward your seat.',
+  'Seated twist': 'Sit tall and rotate gently without pulling yourself further.',
+  'Hip circles': 'Move your hips in slow, comfortable circles.',
+  'Knee to chest': 'Bring one knee toward your chest, then switch sides.',
 }
 
 const list = (s: string) => s.split(', ')
@@ -39,46 +50,59 @@ const list = (s: string) => s.split(', ')
 const warm = list('March in place, Arm and hip circles, Cat cow')
 const cool = list('Lying twist, Rest and breathe')
 
-// General flexibility: full-body mobility and balanced stretching.
-const flexA = list(
-  'Shoulder opener, Standing side reach, Low lunge, Downward dog, Seated forward fold, Figure four',
+// FLEXIBILITY
+// Full-body mobility with a mixture of upper body, back, hips and legs.
+
+const flexBeginner = list(
+  'Shoulder opener, Standing side reach, Low lunge, Downward dog, Seated forward fold, Figure four, Puppy pose, Thread the needle, Butterfly, Reclined hamstring stretch, Cobra, Child’s pose, Knee hugs, Ankle circles, Wrist circles, Seated side stretch, Happy baby, Sphinx pose, Standing quad stretch, Seated twist, Hip circles, Knee to chest, Supine hamstring stretch, Standing forward fold, Glute bridge, Side bend, Pigeon, Wide-leg fold',
 )
 
-const flexB = list(
-  'Puppy pose, Thread the needle, Side bend, Standing forward fold, Butterfly, Reclined hamstring stretch',
+const flexIntermediate = list(
+  'Shoulder opener, Standing side reach, Low lunge, Downward dog, Seated forward fold, Figure four, Puppy pose, Thread the needle, Butterfly, Reclined hamstring stretch, Cobra, Child’s pose, Knee hugs, Seated side stretch, Happy baby, Sphinx pose, Standing quad stretch, Seated twist, Hip circles, Supine hamstring stretch, Glute bridge, Side bend, Pigeon, Wide-leg fold, Lizard, Couch stretch, Frog, Half split',
 )
 
-const flexExtra = list(
-  'Cobra, Glute bridge, Child’s pose, Wide-leg fold, Lizard, Pigeon',
+const flexAdvanced = list(
+  'Shoulder opener, Standing side reach, Low lunge, Downward dog, Seated forward fold, Figure four, Puppy pose, Thread the needle, Butterfly, Reclined hamstring stretch, Cobra, Child’s pose, Happy baby, Sphinx pose, Standing quad stretch, Seated twist, Hip circles, Supine hamstring stretch, Glute bridge, Side bend, Pigeon, Wide-leg fold, Lizard, Couch stretch, Frog, Half split, Supported front split, Supported middle split',
 )
 
-// Splits: build hip flexor, hamstring, and inner-thigh flexibility.
-// No split positions until Advanced.
+// SPLITS BEGINNER
+// Foundational hamstring, hip flexor and gentle hip mobility.
+// No split positions at this level.
+
 const splitsBeginner = list(
-  'Low lunge, Half split, Reclined hamstring stretch, Figure four, Butterfly',
+  'Low lunge, Half split, Reclined hamstring stretch, Figure four, Butterfly, Glute bridge, Standing quad stretch, Knee hugs, Hip circles, Supine hamstring stretch, Happy baby, Seated forward fold, Standing forward fold, Ankle circles, Cat cow, Child’s pose, Lying twist, Seated twist, Frog, Wide-leg fold, Knee to chest, Downward dog, Pigeon, Side bend, Leg swings, Sphinx pose, Seated side stretch, Rest and breathe',
 )
+
+// SPLITS INTERMEDIATE
+// More focused hip flexor, hamstring and inner-thigh work.
 
 const splitsIntermediate = list(
-  'Glute bridge, Low lunge, Half split, Couch stretch, Lizard, Reclined hamstring stretch, Butterfly, Frog, Wide-leg fold',
+  'Glute bridge, Low lunge, Half split, Couch stretch, Lizard, Reclined hamstring stretch, Butterfly, Frog, Wide-leg fold, Leg swings, Figure four, Pigeon, Downward dog, Seated forward fold, Standing quad stretch, Supine hamstring stretch, Happy baby, Hip circles, Standing forward fold, Seated twist, Child’s pose, Side bend, Supported middle split, Cobra, Knee hugs, Sphinx pose, Thread the needle, Puppy pose',
 )
+
+// SPLITS ADVANCED
+// Supported front and middle split positions are introduced here.
 
 const splitsAdvanced = list(
-  'Leg swings, Glute bridge, Low lunge, Couch stretch, Half split, Lizard, Pigeon, Reclined hamstring stretch, Supported front split, Butterfly, Frog, Wide-leg fold, Supported middle split',
+  'Leg swings, Glute bridge, Low lunge, Couch stretch, Half split, Lizard, Pigeon, Reclined hamstring stretch, Supported front split, Butterfly, Frog, Wide-leg fold, Supported middle split, Figure four, Downward dog, Supine hamstring stretch, Standing quad stretch, Seated forward fold, Happy baby, Hip circles, Standing forward fold, Seated twist, Side bend, Child’s pose, Cobra, Puppy pose, Thread the needle, Sphinx pose',
 )
 
-function fillMoves(main: string[], minutes: number): string[] {
+function buildSession(
+  pool: string[],
+  minutes: number,
+  total: number,
+): string[] {
   const room = minutes - warm.length - cool.length
-  const selected: string[] = []
 
-  // Cycle through the routine while avoiding back-to-back repeats.
-  while (selected.length < room) {
-    for (const move of main) {
-      if (selected.length >= room) break
-      if (selected[selected.length - 1] !== move) {
-        selected.push(move)
-      }
-    }
-  }
+  // Each completed workout advances the rotation.
+  // Twelve different starting points create twelve session variations.
+  const sessionNumber = ((total % 12) + 12) % 12
+  const offset = (sessionNumber * 2) % pool.length
+
+  const selected = Array.from(
+    { length: room },
+    (_, i) => pool[(offset + i) % pool.length],
+  )
 
   return [...warm, ...selected, ...cool]
 }
@@ -88,26 +112,25 @@ export function getMoves(
   minutes: number,
   total: number,
 ): Move[] {
-  let main: string[]
+  let pool: string[]
 
   if (routine === 'splits') {
-    main =
+    pool =
       minutes === 10
         ? splitsBeginner
         : minutes === 20
           ? splitsIntermediate
           : splitsAdvanced
   } else {
-    const [today, other] =
-      total % 2 === 0 ? [flexA, flexB] : [flexB, flexA]
-
-    main =
+    pool =
       minutes === 10
-        ? today
-        : [...today, ...flexExtra, ...other]
+        ? flexBeginner
+        : minutes === 20
+          ? flexIntermediate
+          : flexAdvanced
   }
 
-  return fillMoves(main, minutes).map(name => ({
+  return buildSession(pool, minutes, total).map(name => ({
     name,
     cue: cues[name],
   }))
