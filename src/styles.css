@@ -326,3 +326,148 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
 }
+
+
+/* Workout player */
+
+.workout-player {
+  text-align: center;
+}
+
+.move-progress {
+  max-width: 320px;
+  margin: 0 auto 24px;
+}
+
+.move-progress span {
+  color: #947D89;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.move-progress-track {
+  height: 6px;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #FCECF2;
+}
+
+.move-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #D9789B;
+  transition: width 0.3s ease;
+}
+
+.pose-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  margin: 20px auto;
+  padding: 14px;
+  border: 1px solid #F2D5E0;
+  border-radius: 22px;
+  background: #FFF6F9;
+}
+
+.pose-cue {
+  max-width: 420px;
+  margin: 16px auto 24px;
+  color: #947D89;
+  line-height: 1.6;
+}
+
+.timer-ring {
+  position: relative;
+  width: 144px;
+  height: 144px;
+  margin: 20px auto 26px;
+}
+
+.timer-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.timer-track,
+.timer-progress {
+  fill: none;
+  stroke-width: 7;
+}
+
+.timer-track {
+  stroke: #FCECF2;
+}
+
+.timer-progress {
+  stroke: #D9789B;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.25s linear;
+}
+
+.timer-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-number {
+  color: #513746;
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-caption {
+  margin-top: 3px;
+  color: #947D89;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.player-controls {
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.player-start {
+  width: 100%;
+}
+
+.secondary-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.secondary-controls button {
+  color: #947D89;
+  background: transparent;
+  border: 1px solid #F2D5E0;
+  border-radius: 12px;
+  padding: 9px 22px;
+}
+
+.workout-complete {
+  text-align: center;
+  padding-top: 36px;
+}
+
+.completion-icon {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+}
+
+.workout-complete p {
+  color: #947D89;
+}
