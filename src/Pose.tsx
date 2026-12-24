@@ -1,5 +1,8 @@
-// File names in /public. They must match exactly, including capital .PNG
+
+import { useEffect, useState } from 'react'
+
 const pictures: Record<string, string> = {
+  // Existing illustrations
   'March in place': 'march',
   'Glute bridge': 'glutebridge',
   'Cobra': 'cobra',
@@ -20,23 +23,52 @@ const pictures: Record<string, string> = {
   'Butterfly': 'butterfly',
   'Lying twist': 'lyingtwist',
   'Rest and breathe': 'rest',
-  'Leg swings': 'legswings',
   'Half split': 'half split',
   'Lizard': 'lizard',
-  'Supported front split': 'frontsplitsupported',
+  'Leg swings': 'legswings',
   'Frog': 'frog',
   'Wide-leg fold': 'widelegfold',
+  'Supported front split': 'frontsplitsupported',
   'Supported middle split': 'middlesplitsupported',
-}
 
-// Download every picture up front so each one is ready when its move starts.
-Object.values(pictures).forEach(f => { new Image().src = `/${encodeURIComponent(f)}.PNG` })
+  // New illustrations
+  'Standing side reach': 'standingsidereach',
+  'Shoulder opener': 'shoulderopener',
+  'Ankle circles': 'anklecircles',
+  'Wrist circles': 'wristcircles',
+  'Seated side stretch': 'seatedsidestretch',
+  'Happy baby': 'happybaby',
+  'Sphinx pose': 'sphinx',
+  'Standing quad stretch': 'standingquad',
+  'Seated twist': 'seatedtwist',
+  'Hip circles': 'hipcircles',
+  'Knee to chest': 'kneetochest',
+  'Supine hamstring stretch': 'supinehamstring',
+}
 
 export default function Pose({ name }: { name: string }) {
   const file = pictures[name]
-  if (!file) return null
+  const [failed, setFailed] = useState(false)
+
+  useEffect(() => {
+    setFailed(false)
+  }, [name])
+
+  if (!file || failed) return null
+
   return (
-    <img key={file} onError={e => { e.currentTarget.style.display = 'none' }} src={`/${encodeURIComponent(file)}.PNG`} alt={`${name} pose`}
-      style={{ display: 'block', margin: '0 auto', maxWidth: '100%', maxHeight: 260, borderRadius: '1rem' }} />
+    <img
+      key={file}
+      src={`/${encodeURIComponent(file)}.PNG`}
+      alt={`${name} pose`}
+      onError={() => setFailed(true)}
+      style={{
+        display: 'block',
+        margin: '0 auto',
+        maxWidth: '100%',
+        maxHeight: 260,
+        borderRadius: '1rem',
+      }}
+    />
   )
 }
